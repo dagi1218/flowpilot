@@ -2,6 +2,8 @@
 
 import { createUser } from "@/lib/user";
 import { registerSchema } from "@/lib/validation/auth";
+import { redirect } from "next/navigation";
+
 
 export async function registerUser(formData: FormData) {
 const rawData = {
@@ -12,10 +14,10 @@ const rawData = {
 
 const result = registerSchema.safeParse(rawData);
 if (!result.success) {
-  
   return;
 }
 
 const data = result.data;
-const response = await createUser(result.data);
+await createUser(result.data);
+redirect("/login");
 }
